@@ -1,0 +1,55 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "Dockerfile"
+  },
+  "deploy": {
+    "startCommand": "bash startup",
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+  },
+  "variables": {
+    "GIT_REF": {
+      "description": "Ultroid git ref to deploy: a branch, tag, or commit SHA. Defaults to 'main'.",
+      "value": "main",
+      "required": false
+    },
+    "API_ID": {
+      "description": "Your API ID from my.telegram.org (or @ScrapperRoBot). Required to log the userbot in.",
+      "required": true
+    },
+    "API_HASH": {
+      "description": "Your API HASH from my.telegram.org (or @ScrapperRoBot). Required to log the userbot in.",
+      "required": true
+    },
+    "SESSION": {
+      "description": "Telethon/Pyrogram session string for your Telegram USER account. The userbot WILL NOT start without this. Generate one with `bash sessiongen` after deploy, or any session-string generator.",
+      "required": true
+    },
+    "REDIS_URI": {
+      "description": "Redis endpoint (rediss:// or redis://). Required for the database. Link a Railway Redis plugin to auto-fill, or paste an external URI.",
+      "required": false
+    },
+    "REDIS_PASSWORD": {
+      "description": "Redis password (leave empty if your Redis has none).",
+      "required": false
+    },
+    "BOT_TOKEN": {
+      "description": "Optional inline/assistant bot token from @BotFather.",
+      "required": false
+    },
+    "LOG_CHANNEL": {
+      "description": "Optional channel/group ID (with -100 prefix) for logs/deploy messages.",
+      "required": false
+    },
+    "DATABASE_URL": {
+      "description": "Optional PostgreSQL URL (SQL DB backend instead of Redis).",
+      "required": false
+    },
+    "MONGO_URI": {
+      "description": "Optional MongoDB URI (Mongo DB backend instead of Redis).",
+      "required": false
+    }
+  }
+}
